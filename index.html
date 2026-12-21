@@ -60,9 +60,45 @@ footer{padding:25px 0;border-top:1px solid #ffffff1b;background:#050505;color:#7
   .hero-inner{padding-top:180px!important;padding-bottom:130px!important}
 }
 .service img,.showcase img{background:linear-gradient(135deg,#29080b,#252525 48%,#080808)}
+
+/* Cinematic branded intro */
+body.is-loading{overflow:hidden}
+.intro-loader{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#250609 0%,#100304 38%,#050505 78%);opacity:1;visibility:visible;transition:opacity .75s ease,visibility .75s ease}
+.intro-loader:before,.intro-loader:after{content:"";position:absolute;pointer-events:none;border:1px solid #f20d1828;border-radius:50%;width:min(90vw,620px);aspect-ratio:1;animation:introOrbit 8s linear infinite}
+.intro-loader:after{width:min(70vw,450px);animation-direction:reverse;opacity:.5}
+.intro-loader.is-leaving{opacity:0;visibility:hidden}
+.intro-center{position:relative;z-index:1;width:min(78vw,520px);display:flex;flex-direction:column;align-items:center;transform:translateY(-22px);animation:introLogoIn 1s cubic-bezier(.2,.8,.2,1) both}
+.intro-logo{width:100%;height:auto;max-height:210px;object-fit:contain;filter:drop-shadow(0 0 22px #f20d1845);animation:introGlow 2s ease-in-out infinite alternate}
+.intro-caption{margin-top:23px;font-size:9px;letter-spacing:.34em;text-transform:uppercase;color:#ffffff80;font-weight:800}
+.intro-dots{display:flex;gap:10px;margin-top:22px;align-items:center;height:15px}
+.intro-dots span{width:7px;height:7px;border-radius:50%;background:#f20d18;box-shadow:0 0 12px #f20d18;animation:introDot 1s ease-in-out infinite}
+.intro-dots span:nth-child(2){animation-delay:.16s}.intro-dots span:nth-child(3){animation-delay:.32s}
+.intro-progress{width:min(190px,48vw);height:2px;background:#ffffff20;margin-top:19px;overflow:hidden}
+.intro-progress:after{content:"";display:block;width:40%;height:100%;background:linear-gradient(90deg,transparent,#f20d18,#ff777d);animation:introProgress 1.35s ease-in-out infinite}
+.intro-greeting{position:absolute;z-index:2;bottom:max(42px,env(safe-area-inset-bottom));left:50%;transform:translate(-50%,18px) scale(.92);display:flex;align-items:center;gap:11px;white-space:nowrap;padding:12px 19px;border:1px solid #ffffff20;border-radius:999px;background:#171012eF;box-shadow:0 12px 50px #0009,0 0 25px #f20d1820;opacity:0;animation:greetingPop .65s .75s cubic-bezier(.2,.9,.25,1.25) forwards}
+.intro-emoji{width:30px;height:30px;display:grid;place-items:center;background:#f20d18;border-radius:50%;font-size:18px}
+.intro-greeting strong{font-size:12px;letter-spacing:.08em;color:#fff}.intro-greeting strong span{color:#ff515b}
+@keyframes introLogoIn{from{opacity:0;transform:translateY(5px) scale(.92)}to{opacity:1;transform:translateY(-22px) scale(1)}}
+@keyframes introGlow{from{filter:drop-shadow(0 0 12px #f20d1825)}to{filter:drop-shadow(0 0 28px #f20d1865)}}
+@keyframes introDot{0%,70%,100%{opacity:.3;transform:translateY(0) scale(.8)}35%{opacity:1;transform:translateY(-5px) scale(1.2)}}
+@keyframes introProgress{0%{transform:translateX(-110%)}100%{transform:translateX(360%)}}
+@keyframes greetingPop{to{opacity:1;transform:translate(-50%,0) scale(1)}}
+@keyframes introOrbit{to{transform:rotate(360deg)}}
+@media(max-width:560px){.intro-center{width:min(86vw,430px)}.intro-logo{max-height:150px}.intro-caption{font-size:8px;letter-spacing:.25em;margin-top:18px}.intro-greeting{bottom:max(34px,env(safe-area-inset-bottom));padding:11px 16px}.intro-greeting strong{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.intro-loader:before,.intro-loader:after,.intro-logo,.intro-dots span,.intro-progress:after{animation:none!important}.intro-greeting{animation:none;opacity:1;transform:translate(-50%,0)}}
 </style>
 </head>
-<body><div class="topline"></div>
+<body class="is-loading">
+<div class="intro-loader" id="introLoader" role="status" aria-label="Loading Veraval Ads and Cinematics">
+  <div class="intro-center">
+    <img class="intro-logo" src="logo.png" alt="Veraval Ads & Cinematics">
+    <div class="intro-caption">A little cinema is loading</div>
+    <div class="intro-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="intro-progress" aria-hidden="true"></div>
+  </div>
+  <div class="intro-greeting"><span class="intro-emoji">😊</span><strong><span>Kem cho</span> Veraval?</strong></div>
+</div>
+<div class="topline"></div>
 <header><nav class="wrap"><a class="logo" href="#home" aria-label="Veraval Ads & Cinematics home"><img src="logo.png" alt="Veraval Ads & Cinematics"></a><div class="navlinks" id="navlinks"><a href="#services">Services</a><a href="#showreel">Visual worlds</a><a href="#approach">Our approach</a><a href="#contact">Contact</a></div><a class="navbtn" href="https://wa.me/917383345245?text=Hi%20Veraval%20Ads%20%26%20Cinematics%2C%20I%27d%20like%20to%20discuss%20a%20project.">Start a project ↗</a><button class="menubtn" id="menubtn" aria-label="Open menu" aria-expanded="false">☰</button></nav></header>
 <main>
 <section class="hero" id="home"><img class="hero-photo" src="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=1800&q=88" alt="Cinematographer operating a professional cinema camera on set" fetchpriority="high"><div class="wrap hero-inner"><div class="eyebrow">Veraval · Creative production studio</div><h1>WE MAKE<br><em>YOU FEEL</em><br>THE FRAME.</h1><p class="hero-copy">Not just videos. Not just visuals. We turn real moments, bold brands and big ideas into cinematic stories that make people stop, watch and remember.</p><div class="hero-actions"><a class="btn" href="https://wa.me/917383345245?text=Hi%20Veraval%20Ads%20%26%20Cinematics%2C%20let%27s%20create%20something.">Let's create ↗</a><a class="textlink" href="#services">Explore what we do ↓</a></div></div><div class="hero-side">Shoot · Edit · Create · Repeat</div><div class="hero-count"><b>01</b> / VISUAL STORYTELLING</div><div class="scroll-cue">Scroll to explore</div></section>
@@ -88,6 +124,11 @@ footer{padding:25px 0;border-top:1px solid #ffffff1b;background:#050505;color:#7
 <footer><div class="wrap foot"><img src="logo.png" alt="Veraval Ads & Cinematics"><span>© <span id="year"></span> VERAVAL ADS & CINEMATICS. ALL FRAMES RESERVED.</span><a href="#home">BACK TO TOP ↑</a></div></footer>
 <script>
 const menu=document.getElementById('menubtn'),links=document.getElementById('navlinks');menu.addEventListener('click',()=>{const open=links.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'×':'☰'});links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰'}));document.getElementById('year').textContent=new Date().getFullYear();const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// Branded intro: let the greeting land, then reveal the full portfolio.
+const intro=document.getElementById('introLoader');
+const introDelay=window.matchMedia('(prefers-reduced-motion: reduce)').matches?1400:2850;
+window.setTimeout(()=>{intro.classList.add('is-leaving');document.body.classList.remove('is-loading');window.setTimeout(()=>intro.remove(),800)},introDelay);
 
 // Graceful visual fallback if a remote photo host is unavailable.
 document.querySelectorAll('.hero-photo,.service img,.showcase img').forEach(img=>img.addEventListener('error',()=>{img.classList.add('image-unavailable');img.style.display='none';const parent=img.closest('.service,.showcase-main,.showcase-small,.hero');if(parent)parent.classList.add('image-unavailable');},{once:true}));
