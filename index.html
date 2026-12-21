@@ -75,16 +75,16 @@ body.is-loading{overflow:hidden}
 .intro-dots span:nth-child(2){animation-delay:.16s}.intro-dots span:nth-child(3){animation-delay:.32s}
 .intro-progress{width:min(190px,48vw);height:2px;background:#ffffff20;margin-top:19px;overflow:hidden}
 .intro-progress:after{content:"";display:block;width:40%;height:100%;background:linear-gradient(90deg,transparent,#f20d18,#ff777d);animation:introProgress 1.35s ease-in-out infinite}
-.intro-greeting{position:absolute;z-index:2;bottom:max(42px,env(safe-area-inset-bottom));left:50%;transform:translate(-50%,18px) scale(.92);display:flex;align-items:center;gap:11px;white-space:nowrap;padding:12px 19px;border:1px solid #ffffff20;border-radius:999px;background:#171012eF;box-shadow:0 12px 50px #0009,0 0 25px #f20d1820;opacity:0;animation:greetingPop .65s .75s cubic-bezier(.2,.9,.25,1.25) forwards}
-.intro-emoji{width:30px;height:30px;display:grid;place-items:center;background:#f20d18;border-radius:50%;font-size:18px}
+.intro-greeting{position:absolute;z-index:2;bottom:max(42px,env(safe-area-inset-bottom));left:50%;transform:translate(-50%,120px) scale(.88);display:flex;align-items:center;gap:15px;white-space:nowrap;padding:15px 24px;border:1px solid #ffffff20;border-radius:24px;background:linear-gradient(135deg,#211012f2,#10090af2);box-shadow:0 14px 55px #000b,0 0 30px #f20d1828;opacity:0;animation:greetingPop .8s .65s cubic-bezier(.18,.88,.25,1.18) forwards}
+.intro-emoji{width:auto;height:auto;display:block;flex:none;background:transparent;border:0;border-radius:0;font-size:64px;line-height:1;filter:drop-shadow(0 5px 16px #f20d1845)}
 .intro-greeting strong{font-size:12px;letter-spacing:.08em;color:#fff}.intro-greeting strong span{color:#ff515b}
 @keyframes introLogoIn{from{opacity:0;transform:translateY(5px) scale(.92)}to{opacity:1;transform:translateY(-22px) scale(1)}}
 @keyframes introGlow{from{filter:drop-shadow(0 0 12px #f20d1825)}to{filter:drop-shadow(0 0 28px #f20d1865)}}
 @keyframes introDot{0%,70%,100%{opacity:.3;transform:translateY(0) scale(.8)}35%{opacity:1;transform:translateY(-5px) scale(1.2)}}
 @keyframes introProgress{0%{transform:translateX(-110%)}100%{transform:translateX(360%)}}
-@keyframes greetingPop{to{opacity:1;transform:translate(-50%,0) scale(1)}}
+@keyframes greetingPop{0%{opacity:0;transform:translate(-50%,120px) scale(.88)}75%{opacity:1;transform:translate(-50%,-8px) scale(1.03)}100%{opacity:1;transform:translate(-50%,0) scale(1)}}
 @keyframes introOrbit{to{transform:rotate(360deg)}}
-@media(max-width:560px){.intro-center{width:min(86vw,430px)}.intro-logo{max-height:150px}.intro-caption{font-size:8px;letter-spacing:.25em;margin-top:18px}.intro-greeting{bottom:max(34px,env(safe-area-inset-bottom));padding:11px 16px}.intro-greeting strong{font-size:11px}}
+@media(max-width:560px){.intro-center{width:min(86vw,430px)}.intro-logo{max-height:150px}.intro-caption{font-size:8px;letter-spacing:.25em;margin-top:18px}.intro-greeting{bottom:max(34px,env(safe-area-inset-bottom));padding:13px 18px;gap:11px;border-radius:20px}.intro-emoji{font-size:54px}.intro-greeting strong{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.intro-loader:before,.intro-loader:after,.intro-logo,.intro-dots span,.intro-progress:after{animation:none!important}.intro-greeting{animation:none;opacity:1;transform:translate(-50%,0)}}
 </style>
 </head>
