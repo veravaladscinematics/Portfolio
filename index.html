@@ -188,10 +188,18 @@ const serviceOverlay=document.getElementById('serviceOverlay');
 const serviceClose=document.getElementById('serviceOverlayClose');
 const serviceCards=[...document.querySelectorAll('.service')];
 let lastServiceCard=null;
-function closeServiceOverlay(){
+let serviceOverlayHistoryEntry=false;
+function hideServiceOverlay(){
  serviceOverlay.classList.remove('open');serviceOverlay.setAttribute('aria-hidden','true');document.body.classList.remove('service-open');
  document.getElementById('serviceOverlayImage').src='';
  if(lastServiceCard)lastServiceCard.focus();
+}
+function closeServiceOverlay(){
+ if(serviceOverlayHistoryEntry && history.state && history.state.serviceOverlay){
+  history.back();
+  return;
+ }
+ hideServiceOverlay();
 }
 function openServiceOverlay(card,index){
  lastServiceCard=card;
@@ -208,6 +216,10 @@ function openServiceOverlay(card,index){
  document.getElementById('serviceOverlayPoints').innerHTML=info.points.map(point=>'<li>'+point+'</li>').join('');
  const message="Hi Veraval Ads & Cinematics! I'm interested in your "+title+" service. Please share the details and pricing.";
  document.getElementById('serviceOverlayWhatsApp').href='https://wa.me/917383345245?text='+encodeURIComponent(message);
+ if(!serviceOverlay.classList.contains('open')){
+  history.pushState({...history.state,serviceOverlay:true},'','#service-details');
+  serviceOverlayHistoryEntry=true;
+ }
  serviceOverlay.classList.add('open');serviceOverlay.setAttribute('aria-hidden','false');document.body.classList.add('service-open');
  serviceClose.focus();serviceOverlay.scrollTop=0;
 }
@@ -219,6 +231,12 @@ serviceCards.forEach((card,index)=>{
 serviceClose.addEventListener('click',closeServiceOverlay);
 document.getElementById('serviceOverlayBack').addEventListener('click',event=>{event.preventDefault();closeServiceOverlay()});
 serviceOverlay.addEventListener('click',event=>{if(event.target===serviceOverlay)closeServiceOverlay()});
+window.addEventListener('popstate',()=>{
+ if(serviceOverlay.classList.contains('open')){
+  serviceOverlayHistoryEntry=false;
+  hideServiceOverlay();
+ }
+});
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&serviceOverlay.classList.contains('open'))closeServiceOverlay()});
 
 </script>
