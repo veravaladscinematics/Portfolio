@@ -147,7 +147,7 @@ h1,h2,.showcase-label h3,.service h3,.process-card h3,.service-overlay-copy h2{f
 .is-leaving .curtain.l{transform:translateX(-102%)}.is-leaving .curtain.r{transform:translateX(102%)}
 .is-leaving .intro-center,.is-leaving .intro-greeting{opacity:0!important;animation:none!important}
 .hero{align-items:center!important}
-.hero-photo{animation:rack 2.2s 5.4s both ease-out!important}
+.hero-photo{animation:rack 2.2s 4.7s both ease-out!important}
 @keyframes rack{from{filter:blur(18px) brightness(.4);transform:scale(1.14)}to{filter:blur(0) brightness(.55) saturate(1.05);transform:scale(1.02)}}
 .hero h1{font-size:clamp(68px,13vw,184px)!important;line-height:.82!important;max-width:none;margin:0 0 26px!important;text-shadow:0 12px 40px #000a}
 .hero h1 span{display:block}
@@ -223,7 +223,6 @@ h1,h2,.showcase-label h3,.service h3,.process-card h3,.service-overlay-copy h2{f
     <img class="intro-logo" src="logo.png" alt="Veraval Ads & Cinematics">
     
   </div>
-  <div class="intro-greeting"><span class="intro-emoji">😊</span><strong><span>Kem cho</span> Veraval?</strong></div>
 </div>
 <div class="topline"></div>
 <header><nav class="wrap"><a class="logo" href="#home" aria-label="Veraval Ads & Cinematics home"><img src="logo.png" alt="Veraval Ads & Cinematics"></a><div class="navlinks" id="navlinks"><a href="#services">Services</a><a href="#showreel">Visual worlds</a><a href="#approach">Our approach</a><a href="#contact">Contact</a></div><a class="navbtn" href="https://wa.me/917383345245?text=Hi%20Veraval%20Ads%20%26%20Cinematics%2C%20I%27d%20like%20to%20discuss%20a%20project.">Start a project ↗</a><button class="menubtn" id="menubtn" aria-label="Open menu" aria-expanded="false">☰</button></nav></header>
@@ -264,7 +263,7 @@ const menu=document.getElementById('menubtn'),links=document.getElementById('nav
 
 // Branded intro: let the greeting land, then reveal the full portfolio.
 const intro=document.getElementById('introLoader');
-const introDelay=window.matchMedia('(prefers-reduced-motion: reduce)').matches?800:5600;
+const introDelay=window.matchMedia('(prefers-reduced-motion: reduce)').matches?800:4800;
 window.setTimeout(()=>intro.classList.add('open'),500);
 window.setTimeout(()=>{intro.classList.add('is-leaving');document.body.classList.remove('is-loading');window.setTimeout(()=>intro.remove(),800)},introDelay);
 
