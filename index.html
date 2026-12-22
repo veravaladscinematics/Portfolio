@@ -132,7 +132,7 @@ img,video,iframe{max-width:100%}
 /* ===== Premiere redesign ===== */
 :root{--red:#ff1420;--ink:#050505;--steel:#c9ced6;--disp:"Saira Condensed","Arial Narrow",Impact,sans-serif}
 h1,h2,.showcase-label h3,.service h3,.process-card h3,.service-overlay-copy h2{font-family:var(--disp);font-style:italic;font-weight:900;letter-spacing:-.01em!important}
-.section-head h2,.showcase h2,.contact h2,.manifesto h2,.screen-sec h2{font-size:clamp(52px,8vw,108px);line-height:.88}
+.section-head h2,.showcase h2,.contact h2,.manifesto h2{font-size:clamp(52px,8vw,108px);line-height:.88}
 .service h3{font-size:clamp(30px,3vw,42px)!important}
 .navbtn,.btn{clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);padding:16px 28px}
 .service{transition:border-color .25s}.service:hover{border-color:var(--red)}
@@ -161,16 +161,7 @@ h1,h2,.showcase-label h3,.service h3,.process-card h3,.service-overlay-copy h2{f
 .vf .rec:before{content:"";width:11px;height:11px;border-radius:50%;background:var(--red);animation:blink 1.2s steps(2,start) infinite}
 .vf .tc{position:absolute;top:13px;right:52px;font-variant-numeric:tabular-nums}
 @keyframes blink{to{visibility:hidden}}
-.screen-sec{text-align:center;background:linear-gradient(#050505,#0b0b0f)}
-.screen-sec h2{margin:0 0 12px}.screen-sec>.wrap>p{color:var(--steel);margin:0 auto 44px;max-width:460px}
-.screen{max-width:920px;margin:auto;aspect-ratio:21/9;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at center,#fff,#cfd6e2);color:#08080a;border-radius:50%/4%;box-shadow:0 0 90px 10px #b9c8ff33;container-type:inline-size}
-.screen b{font:italic 900 clamp(30px,11cqw,104px)/.9 var(--disp);text-transform:uppercase;overflow-wrap:anywhere;max-width:100%}
-.screen small{display:block;font-size:clamp(11px,2cqw,16px);margin-top:10px;font-weight:700;color:#c3000c}
-.beam{height:70px;max-width:920px;margin:auto;background:linear-gradient(#b9c8ff22,transparent);clip-path:polygon(0 0,100% 0,62% 100%,38% 100%)}
-.screen-form{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.screen-form input{width:min(380px,100%);padding:15px 18px;background:#14141a;border:1px solid #ffffff55;color:#fff;font:16px Inter,Arial,sans-serif}
-.screen-form input:focus-visible{outline:2px solid var(--red)}
-@media(max-width:560px){.vf{inset:80px 12px 12px}.screen{aspect-ratio:4/3}.hero h1{font-size:19vw!important}.hero .hero-inner{padding:150px 0 90px!important}.scroll-cue{display:none}}
+@media(max-width:560px){.vf{inset:80px 12px 12px}.hero h1{font-size:19vw!important}.hero .hero-inner{padding:150px 0 90px!important}.scroll-cue{display:none}}
 @media(prefers-reduced-motion:reduce){.curtain{display:none}}
 @media(min-width:851px){.hero .hero-inner{width:min(1280px,calc(100% - 112px));padding:120px 0 40px!important}.hero h1{font-size:min(10vw,16vh,160px)!important}.hero-copy{margin-bottom:20px}.scroll-cue{display:none}}
 </style>
@@ -190,9 +181,6 @@ h1,h2,.showcase-label h3,.service h3,.process-card h3,.service-overlay-copy h2{f
 <main>
 <section class="hero" id="home"><img class="hero-photo" src="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=1800&q=88" alt="Cinematographer operating a professional cinema camera on set" fetchpriority="high"><div class="wrap hero-inner"><h1><span>We make</span><em>you feel</em><span class="outline">the frame.</span></h1><p class="hero-copy">Not just videos. Not just visuals. We turn real moments, bold brands and big ideas into cinematic stories that make people stop, watch and remember.</p><div class="hero-actions"><a class="btn" href="https://wa.me/917383345245?text=Hi%20Veraval%20Ads%20%26%20Cinematics%2C%20let%27s%20create%20something.">Let's create ↗</a><a class="textlink" href="#services">Explore what we do ↓</a></div></div><div class="vf" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="rec">REC</span><span class="tc" id="tc">00:00:00:00</span></div><div class="scroll-cue">Scroll to explore</div></section>
 <div class="marquee"><div class="marquee-track"><span>VIDEO PRODUCTION <i>✳</i> CINEMATIC REELS <i>✳</i> BRAND PROMOTION <i>✳</i> AUTOMOTIVE FILMS <i>✳</i> DIGITAL EXPERIENCES <i>✳</i></span><span>VIDEO PRODUCTION <i>✳</i> CINEMATIC REELS <i>✳</i> BRAND PROMOTION <i>✳</i> AUTOMOTIVE FILMS <i>✳</i> DIGITAL EXPERIENCES <i>✳</i></span></div></div>
-<section class="screen-sec" id="bigscreen"><div class="wrap"><h2>Your name.<br>Big screen.</h2><p>Type your shop or brand name and watch it premiere.</p>
-<div class="screen"><div><b id="scName">Your Shop</b><small>Now showing in Veraval</small></div></div><div class="beam"></div>
-<div class="screen-form"><input id="scInput" maxlength="30" placeholder="Type your shop name" aria-label="Your shop name"><a class="btn" id="scBook" target="_blank" rel="noopener" href="https://wa.me/917383345245?text=Hi%2C%20I%20want%20an%20ad%20for%20my%20shop.">Book my ad</a></div></div></section>
 <section class="services" id="services"><div class="wrap"><div class="section-head reveal"><div><div class="kicker">01 / The things we create</div><h2>LESS TALK.<br><span class="accent">MORE VISUAL.</span></h2></div><p>Every service gets its own visual language. Pick your vibe, bring us your idea and let's make something worth replaying.</p></div>
 <div class="service-grid">
 <article class="service reveal"><img src="https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?w=1200&q=85" alt="Professional video editor working on a cinematic timeline" loading="lazy"><span class="service-arrow">↗</span><div class="service-content"><div class="service-no">01 / POST PRODUCTION</div><h3>Video Editing</h3><p>Sharp cuts, rich colour, sound design and edits with a pulse.</p></div></article>
@@ -301,8 +289,6 @@ window.addEventListener('popstate',()=>{
 });
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&serviceOverlay.classList.contains('open'))closeServiceOverlay()});
 
-const scInput=document.getElementById('scInput');
-scInput.addEventListener('input',()=>{const n=scInput.value.trim();document.getElementById('scName').textContent=n||'Your Shop';document.getElementById('scBook').href='https://wa.me/917383345245?text='+encodeURIComponent('Hi Veraval Ads & Cinematics, I want an ad for '+(n||'my shop')+'.')});
 const tc=document.getElementById('tc'),t0=Date.now();
 setInterval(()=>{const t=Date.now()-t0,f=v=>String(Math.floor(v)).padStart(2,'0');tc.textContent=f(t/36e5)+':'+f(t/6e4%60)+':'+f(t/1e3%60)+':'+f(t%1000/1000*25)},80);
 
