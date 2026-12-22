@@ -128,23 +128,71 @@ img,video,iframe{max-width:100%}
   .foot span{max-width:100%;overflow-wrap:anywhere}
   .contact-panel,.section-head,.service-overlay-body{min-width:0;max-width:100%}
 }
+
+/* ===== Premiere redesign ===== */
+:root{--red:#ff1420;--ink:#050505;--steel:#c9ced6;--disp:"Saira Condensed","Arial Narrow",Impact,sans-serif}
+h1,h2,.showcase-label h3,.service h3,.process-card h3,.service-overlay-copy h2{font-family:var(--disp);font-style:italic;font-weight:900;letter-spacing:-.01em!important}
+.section-head h2,.showcase h2,.contact h2,.manifesto h2,.screen-sec h2{font-size:clamp(52px,8vw,108px);line-height:.88}
+.service h3{font-size:clamp(30px,3vw,42px)!important}
+.navbtn,.btn{clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);padding:16px 28px}
+.service{transition:border-color .25s}.service:hover{border-color:var(--red)}
+.curtain{position:absolute;top:0;bottom:0;width:50.5%;background:repeating-linear-gradient(90deg,#3a0005 0,#b30b14 26px,#5c0208 58px,#3a0005 74px);box-shadow:0 0 60px #000;transition:transform 1.1s cubic-bezier(.7,0,.2,1)}
+.curtain.l{left:0}.curtain.r{right:0}
+.intro-loader{background:none;transition:opacity .4s .8s,visibility .4s .8s}
+.intro-loader:before,.intro-loader:after{display:none}
+.intro-center{transform:none;animation:none;transition:opacity .35s}
+.intro-logo{background:#050505;padding:18px;border-radius:14px;box-sizing:content-box;max-width:100%}
+.intro-greeting{transition:opacity .3s}
+.intro-loader.is-leaving{opacity:0;visibility:hidden}
+.is-leaving .curtain.l{transform:translateX(-102%)}.is-leaving .curtain.r{transform:translateX(102%)}
+.is-leaving .intro-center,.is-leaving .intro-greeting{opacity:0!important;animation:none!important}
+.hero{align-items:center!important}
+.hero-photo{animation:rack 2.2s 1.7s both ease-out!important}
+@keyframes rack{from{filter:blur(18px) brightness(.4);transform:scale(1.14)}to{filter:blur(0) brightness(.55) saturate(1.05);transform:scale(1.02)}}
+.hero h1{font-size:clamp(68px,13vw,184px)!important;line-height:.82!important;max-width:none;margin:0 0 26px!important;text-shadow:0 12px 40px #000a}
+.hero h1 span{display:block}
+.hero h1 .outline{color:transparent;-webkit-text-stroke:2px #fff}
+.hero h1 em{background:var(--red);color:#fff;width:max-content;max-width:100%;padding:.04em .16em .08em .08em;clip-path:polygon(.14em 0,100% 0,calc(100% - .14em) 100%,0 100%)}
+.vf{position:absolute;inset:100px 24px 24px;z-index:2;pointer-events:none;font:700 13px/1 ui-monospace,monospace;letter-spacing:.08em}
+.vf i{position:absolute;width:38px;height:38px;border:2px solid #fffc}
+.vf i:nth-of-type(1){top:0;left:0;border-width:2px 0 0 2px}.vf i:nth-of-type(2){top:0;right:0;border-width:2px 2px 0 0}
+.vf i:nth-of-type(3){bottom:0;left:0;border-width:0 0 2px 2px}.vf i:nth-of-type(4){bottom:0;right:0;border-width:0 2px 2px 0}
+.vf .rec{position:absolute;top:13px;left:52px;display:flex;gap:8px;align-items:center}
+.vf .rec:before{content:"";width:11px;height:11px;border-radius:50%;background:var(--red);animation:blink 1.2s steps(2,start) infinite}
+.vf .tc{position:absolute;top:13px;right:52px;font-variant-numeric:tabular-nums}
+@keyframes blink{to{visibility:hidden}}
+.screen-sec{text-align:center;background:linear-gradient(#050505,#0b0b0f)}
+.screen-sec h2{margin:0 0 12px}.screen-sec>.wrap>p{color:var(--steel);margin:0 auto 44px;max-width:460px}
+.screen{max-width:920px;margin:auto;aspect-ratio:21/9;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at center,#fff,#cfd6e2);color:#08080a;border-radius:50%/4%;box-shadow:0 0 90px 10px #b9c8ff33;container-type:inline-size}
+.screen b{font:italic 900 clamp(30px,11cqw,104px)/.9 var(--disp);text-transform:uppercase;overflow-wrap:anywhere;max-width:100%}
+.screen small{display:block;font-size:clamp(11px,2cqw,16px);margin-top:10px;font-weight:700;color:#c3000c}
+.beam{height:70px;max-width:920px;margin:auto;background:linear-gradient(#b9c8ff22,transparent);clip-path:polygon(0 0,100% 0,62% 100%,38% 100%)}
+.screen-form{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.screen-form input{width:min(380px,100%);padding:15px 18px;background:#14141a;border:1px solid #ffffff55;color:#fff;font:16px Inter,Arial,sans-serif}
+.screen-form input:focus-visible{outline:2px solid var(--red)}
+@media(max-width:560px){.vf{inset:80px 12px 12px}.screen{aspect-ratio:4/3}.hero h1{font-size:19vw!important}.hero .hero-inner{padding:150px 0 90px!important}.scroll-cue{display:none}}
+@media(prefers-reduced-motion:reduce){.curtain{display:none}}
+@media(min-width:851px){.hero .hero-inner{width:min(1280px,calc(100% - 112px));padding:120px 0 40px!important}.hero h1{font-size:min(10vw,16vh,160px)!important}.hero-copy{margin-bottom:20px}.scroll-cue{display:none}}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:ital,wght@1,900&display=swap" rel="stylesheet">
 </head>
 <body class="is-loading">
 <div class="intro-loader" id="introLoader" role="status" aria-label="Loading Veraval Ads and Cinematics">
+  <div class="curtain l"></div><div class="curtain r"></div>
   <div class="intro-center">
     <img class="intro-logo" src="logo.png" alt="Veraval Ads & Cinematics">
-    <div class="intro-caption">A little cinema is loading</div>
-    <div class="intro-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-    <div class="intro-progress" aria-hidden="true"></div>
+    
   </div>
   <div class="intro-greeting"><span class="intro-emoji">😊</span><strong><span>Kem cho</span> Veraval?</strong></div>
 </div>
 <div class="topline"></div>
 <header><nav class="wrap"><a class="logo" href="#home" aria-label="Veraval Ads & Cinematics home"><img src="logo.png" alt="Veraval Ads & Cinematics"></a><div class="navlinks" id="navlinks"><a href="#services">Services</a><a href="#showreel">Visual worlds</a><a href="#approach">Our approach</a><a href="#contact">Contact</a></div><a class="navbtn" href="https://wa.me/917383345245?text=Hi%20Veraval%20Ads%20%26%20Cinematics%2C%20I%27d%20like%20to%20discuss%20a%20project.">Start a project ↗</a><button class="menubtn" id="menubtn" aria-label="Open menu" aria-expanded="false">☰</button></nav></header>
 <main>
-<section class="hero" id="home"><img class="hero-photo" src="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=1800&q=88" alt="Cinematographer operating a professional cinema camera on set" fetchpriority="high"><div class="wrap hero-inner"><div class="eyebrow">Veraval · Creative production studio</div><h1>WE MAKE<br><em>YOU FEEL</em><br>THE FRAME.</h1><p class="hero-copy">Not just videos. Not just visuals. We turn real moments, bold brands and big ideas into cinematic stories that make people stop, watch and remember.</p><div class="hero-actions"><a class="btn" href="https://wa.me/917383345245?text=Hi%20Veraval%20Ads%20%26%20Cinematics%2C%20let%27s%20create%20something.">Let's create ↗</a><a class="textlink" href="#services">Explore what we do ↓</a></div></div><div class="hero-side">Shoot · Edit · Create · Repeat</div><div class="hero-count"><b>01</b> / VISUAL STORYTELLING</div><div class="scroll-cue">Scroll to explore</div></section>
+<section class="hero" id="home"><img class="hero-photo" src="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=1800&q=88" alt="Cinematographer operating a professional cinema camera on set" fetchpriority="high"><div class="wrap hero-inner"><h1><span>We make</span><em>you feel</em><span class="outline">the frame.</span></h1><p class="hero-copy">Not just videos. Not just visuals. We turn real moments, bold brands and big ideas into cinematic stories that make people stop, watch and remember.</p><div class="hero-actions"><a class="btn" href="https://wa.me/917383345245?text=Hi%20Veraval%20Ads%20%26%20Cinematics%2C%20let%27s%20create%20something.">Let's create ↗</a><a class="textlink" href="#services">Explore what we do ↓</a></div></div><div class="vf" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="rec">REC</span><span class="tc" id="tc">00:00:00:00</span></div><div class="scroll-cue">Scroll to explore</div></section>
 <div class="marquee"><div class="marquee-track"><span>VIDEO PRODUCTION <i>✳</i> CINEMATIC REELS <i>✳</i> BRAND PROMOTION <i>✳</i> AUTOMOTIVE FILMS <i>✳</i> DIGITAL EXPERIENCES <i>✳</i></span><span>VIDEO PRODUCTION <i>✳</i> CINEMATIC REELS <i>✳</i> BRAND PROMOTION <i>✳</i> AUTOMOTIVE FILMS <i>✳</i> DIGITAL EXPERIENCES <i>✳</i></span></div></div>
+<section class="screen-sec" id="bigscreen"><div class="wrap"><h2>Your name.<br>Big screen.</h2><p>Type your shop or brand name and watch it premiere.</p>
+<div class="screen"><div><b id="scName">Your Shop</b><small>Now showing in Veraval</small></div></div><div class="beam"></div>
+<div class="screen-form"><input id="scInput" maxlength="30" placeholder="Type your shop name" aria-label="Your shop name"><a class="btn" id="scBook" target="_blank" rel="noopener" href="https://wa.me/917383345245?text=Hi%2C%20I%20want%20an%20ad%20for%20my%20shop.">Book my ad</a></div></div></section>
 <section class="services" id="services"><div class="wrap"><div class="section-head reveal"><div><div class="kicker">01 / The things we create</div><h2>LESS TALK.<br><span class="accent">MORE VISUAL.</span></h2></div><p>Every service gets its own visual language. Pick your vibe, bring us your idea and let's make something worth replaying.</p></div>
 <div class="service-grid">
 <article class="service reveal"><img src="https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?w=1200&q=85" alt="Professional video editor working on a cinematic timeline" loading="lazy"><span class="service-arrow">↗</span><div class="service-content"><div class="service-no">01 / POST PRODUCTION</div><h3>Video Editing</h3><p>Sharp cuts, rich colour, sound design and edits with a pulse.</p></div></article>
@@ -179,7 +227,7 @@ const menu=document.getElementById('menubtn'),links=document.getElementById('nav
 
 // Branded intro: let the greeting land, then reveal the full portfolio.
 const intro=document.getElementById('introLoader');
-const introDelay=window.matchMedia('(prefers-reduced-motion: reduce)').matches?1400:2850;
+const introDelay=window.matchMedia('(prefers-reduced-motion: reduce)').matches?800:1800;
 window.setTimeout(()=>{intro.classList.add('is-leaving');document.body.classList.remove('is-loading');window.setTimeout(()=>intro.remove(),800)},introDelay);
 
 // Graceful visual fallback if a remote photo host is unavailable.
@@ -252,6 +300,11 @@ window.addEventListener('popstate',()=>{
  }
 });
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&serviceOverlay.classList.contains('open'))closeServiceOverlay()});
+
+const scInput=document.getElementById('scInput');
+scInput.addEventListener('input',()=>{const n=scInput.value.trim();document.getElementById('scName').textContent=n||'Your Shop';document.getElementById('scBook').href='https://wa.me/917383345245?text='+encodeURIComponent('Hi Veraval Ads & Cinematics, I want an ad for '+(n||'my shop')+'.')});
+const tc=document.getElementById('tc'),t0=Date.now();
+setInterval(()=>{const t=Date.now()-t0,f=v=>String(Math.floor(v)).padStart(2,'0');tc.textContent=f(t/36e5)+':'+f(t/6e4%60)+':'+f(t/1e3%60)+':'+f(t%1000/1000*25)},80);
 
 </script>
 </body></html>
