@@ -173,6 +173,34 @@ h1,h2,.showcase-label h3,.service h3,.process-card h3,.service-overlay-copy h2{f
 .hero-photo{display:none}.hero:before{z-index:1;background:linear-gradient(90deg,#050505 34%,#050505aa 52%,transparent 80%)!important}
 .hero:before{z-index:2!important}.hero-inner,.vf{z-index:3!important}
 @media(max-width:850px){.reels{inset:-10% -30%;opacity:.5}.hero:before{background:linear-gradient(0deg,#050505 12%,#050505a0 60%,#05050566)!important}}
+/* ===== Rest of page: cinema world ===== */
+.kicker,.service-arrow,.orb,.contact-panel:before{display:none}
+/* services = movie posters */
+.services{background:#050505;overflow:hidden}
+.service-grid{display:flex!important;gap:20px!important;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 0 26px;scrollbar-color:var(--red) #222}
+.services .service-grid .service.service{flex:0 0 min(340px,78vw);height:520px;min-height:0!important;scroll-snap-align:center;border:8px solid #17171b;outline:2px dotted #ffd27a;outline-offset:-15px;box-shadow:0 20px 45px #000;opacity:1;transform:none}
+.service-content{text-align:center;bottom:30px!important}.service-content p{margin:auto}
+/* showcase = widescreen scenes */
+.showcase{background:#000!important;color:#fff;padding-bottom:0}.showcase .section-head p{color:#bbb}
+.showcase .wrap{width:100%!important;max-width:none!important}.showcase .section-head{padding:0 24px}
+.showcase-grid,.showcase-stack{display:flex!important;flex-direction:column;gap:0!important}
+.showcase-main,.showcase-small{height:78vh;min-height:420px!important;border-block:34px solid #000;clip-path:polygon(0 4%,100% 0,100% 96%,0 100%);margin-bottom:-3vh}
+.showcase .showcase-label h3{font-size:clamp(52px,10vw,140px)!important}
+/* approach = red slab */
+.manifesto{background:var(--red)!important;color:#000;transform:skewY(-3deg);margin:50px 0;border:0}
+.manifesto>.wrap{transform:skewY(3deg)}.manifesto h2 .accent{color:#fff}.manifesto p,.manifesto .founder-role,.manifesto .founder-label,.manifesto .founder-signature strong{color:#000}
+.manifesto .textlink{border-color:#000}.founder-signature{border-color:#0006}.founder-mark{background:#000;color:#fff;border-color:#000}
+/* process = clapperboards */
+.process-grid{background:none!important;border:0!important;gap:34px!important}
+.process-card{background:#17171b!important;border:2px solid #fff;padding:0 26px 30px!important;transform:rotate(-2deg)}
+.process-card.visible{transform:rotate(-2deg)}.process-card:nth-child(2){transform:rotate(2deg)!important}
+.process-card:before{content:"";display:block;height:38px;margin:0 -26px 22px;background:repeating-linear-gradient(120deg,#fff 0 28px,#000 28px 56px);border-bottom:2px solid #fff}
+.process-card h3{font-size:38px;margin-top:14px}
+/* contact = golden movie ticket */
+.contact-panel{background:#ffc83d!important;color:#111;border:0!important;-webkit-mask:radial-gradient(circle at 0 50%,#0000 34px,#000 35px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,#0000 34px,#000 35px) right/51% 100% no-repeat;mask:radial-gradient(circle at 0 50%,#0000 34px,#000 35px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,#0000 34px,#000 35px) right/51% 100% no-repeat}
+.contact h2 .accent{color:#b3000c}.contact p{color:#222}
+.contact-actions{border-top:4px dashed #111;padding-top:28px}.btn-outline{border-color:#111}
+@media(max-width:560px){.manifesto .manifesto-inner h2{font-size:10vw!important}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:ital,wght@1,900&display=swap" rel="stylesheet">
 </head>
