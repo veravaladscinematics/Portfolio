@@ -147,7 +147,7 @@ h1,h2,.showcase-label h3,.service h3,.process-card h3,.service-overlay-copy h2{f
 .is-leaving .curtain.l{transform:translateX(-102%)}.is-leaving .curtain.r{transform:translateX(102%)}
 .is-leaving .intro-center,.is-leaving .intro-greeting{opacity:0!important;animation:none!important}
 .hero{align-items:center!important}
-.hero-photo{animation:rack 2.2s 1.7s both ease-out!important}
+.hero-photo{animation:rack 2.2s 5.4s both ease-out!important}
 @keyframes rack{from{filter:blur(18px) brightness(.4);transform:scale(1.14)}to{filter:blur(0) brightness(.55) saturate(1.05);transform:scale(1.02)}}
 .hero h1{font-size:clamp(68px,13vw,184px)!important;line-height:.82!important;max-width:none;margin:0 0 26px!important;text-shadow:0 12px 40px #000a}
 .hero h1 span{display:block}
@@ -201,12 +201,24 @@ h1,h2,.showcase-label h3,.service h3,.process-card h3,.service-overlay-copy h2{f
 .contact h2 .accent{color:#b3000c}.contact p{color:#222}
 .contact-actions{border-top:4px dashed #111;padding-top:28px}.btn-outline{border-color:#111}
 @media(max-width:560px){.manifesto .manifesto-inner h2{font-size:10vw!important}}
+/* ===== Curtain > spotlight > logo ===== */
+.intro-loader{background:#030303!important;transition:opacity .7s,visibility .7s!important}
+.intro-loader.is-leaving{opacity:0;visibility:hidden}
+.intro-loader .curtain{z-index:5;transition:transform 1.5s cubic-bezier(.7,0,.2,1)}
+.intro-loader.open .curtain.l{transform:translateX(-102%)}.intro-loader.open .curtain.r{transform:translateX(102%)}
+.intro-loader .intro-center,.intro-loader.is-leaving .intro-center{opacity:1!important;transform:none!important;animation:none!important;width:min(90vw,640px)}
+.intro-loader .intro-logo{background:none;padding:0;max-height:none;animation:spotReveal 2.6s 1.5s both ease-in-out!important}
+@keyframes spotReveal{0%{clip-path:circle(0% at 0% 50%)}10%{clip-path:circle(17% at 5% 50%)}40%{clip-path:circle(17% at 95% 50%)}68%{clip-path:circle(17% at 50% 50%);filter:brightness(1.25)}100%{clip-path:circle(100% at 50% 50%);filter:brightness(1) drop-shadow(0 0 26px #ff142066)}}
+.beam-light{position:absolute;top:-6vh;left:50%;width:70vmin;height:58vh;margin-left:-35vmin;transform-origin:50% 0;clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);background:linear-gradient(#fff9,#fff4d61f 75%,transparent);filter:blur(10px);opacity:0;animation:sweep 2.6s 1.5s both ease-in-out}
+@keyframes sweep{0%{opacity:0;transform:rotate(32deg)}10%{opacity:1;transform:rotate(32deg)}40%{transform:rotate(-32deg)}68%{opacity:1;transform:rotate(0)}100%{opacity:.55;transform:rotate(0) scaleX(1.5)}}
+.intro-loader .intro-greeting{animation-delay:3.9s!important}
+@media(prefers-reduced-motion:reduce){.beam-light{display:none}.intro-loader .intro-logo{animation:none!important}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:ital,wght@1,900&display=swap" rel="stylesheet">
 </head>
 <body class="is-loading">
 <div class="intro-loader" id="introLoader" role="status" aria-label="Loading Veraval Ads and Cinematics">
-  <div class="curtain l"></div><div class="curtain r"></div>
+  <div class="beam-light" aria-hidden="true"></div><div class="curtain l"></div><div class="curtain r"></div>
   <div class="intro-center">
     <img class="intro-logo" src="logo.png" alt="Veraval Ads & Cinematics">
     
@@ -252,7 +264,8 @@ const menu=document.getElementById('menubtn'),links=document.getElementById('nav
 
 // Branded intro: let the greeting land, then reveal the full portfolio.
 const intro=document.getElementById('introLoader');
-const introDelay=window.matchMedia('(prefers-reduced-motion: reduce)').matches?800:1800;
+const introDelay=window.matchMedia('(prefers-reduced-motion: reduce)').matches?800:5600;
+window.setTimeout(()=>intro.classList.add('open'),500);
 window.setTimeout(()=>{intro.classList.add('is-leaving');document.body.classList.remove('is-loading');window.setTimeout(()=>intro.remove(),800)},introDelay);
 
 // Graceful visual fallback if a remote photo host is unavailable.
