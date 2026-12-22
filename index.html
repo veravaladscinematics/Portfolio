@@ -164,6 +164,15 @@ h1,h2,.showcase-label h3,.service h3,.process-card h3,.service-overlay-copy h2{f
 @media(max-width:560px){.vf{inset:80px 12px 12px}.hero h1{font-size:19vw!important}.hero .hero-inner{padding:150px 0 90px!important}.scroll-cue{display:none}}
 @media(prefers-reduced-motion:reduce){.curtain{display:none}}
 @media(min-width:851px){.hero .hero-inner{width:min(1280px,calc(100% - 112px));padding:120px 0 40px!important}.hero h1{font-size:min(10vw,16vh,160px)!important}.hero-copy{margin-bottom:20px}.scroll-cue{display:none}}
+.reels{position:absolute;z-index:1;inset:-18% -8% -18% 46%;display:flex;gap:16px;transform:rotate(10deg);pointer-events:none}
+.reel{flex:1;overflow:hidden}.reel div{display:flex;flex-direction:column;animation:roll 26s linear infinite}
+.reel:nth-child(2) div{animation-direction:reverse;animation-duration:34s}
+.reel figure{margin:0;padding:10px 20px;background:#000 repeating-linear-gradient(#fff 0 9px,#000 9px 22px) left/8px 100% no-repeat;border-right:8px dotted #fff}
+.reel img{width:100%;aspect-ratio:4/5;object-fit:cover;background:linear-gradient(135deg,#ff1420,#2a0306)}
+@keyframes roll{to{transform:translateY(-50%)}}
+.hero-photo{display:none}.hero:before{z-index:1;background:linear-gradient(90deg,#050505 34%,#050505aa 52%,transparent 80%)!important}
+.hero:before{z-index:2!important}.hero-inner,.vf{z-index:3!important}
+@media(max-width:850px){.reels{inset:-10% -30%;opacity:.5}.hero:before{background:linear-gradient(0deg,#050505 12%,#050505a0 60%,#05050566)!important}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:ital,wght@1,900&display=swap" rel="stylesheet">
 </head>
@@ -291,6 +300,10 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&serviceOver
 
 const tc=document.getElementById('tc'),t0=Date.now();
 setInterval(()=>{const t=Date.now()-t0,f=v=>String(Math.floor(v)).padStart(2,'0');tc.textContent=f(t/36e5)+':'+f(t/6e4%60)+':'+f(t/1e3%60)+':'+f(t%1000/1000*25)},80);
+
+const pics=[...document.querySelectorAll('.service img')].map(i=>i.src),reels=document.createElement('div');reels.className='reels';reels.setAttribute('aria-hidden','true');
+[0,1,2].forEach(n=>{const set=pics.filter((_,i)=>i%3===n).map(u=>'<figure><img src="'+u+'" alt=""></figure>').join('');reels.innerHTML+='<div class="reel"><div>'+set+set+'</div></div>'});
+document.getElementById('home').prepend(reels);
 
 </script>
 </body></html>
